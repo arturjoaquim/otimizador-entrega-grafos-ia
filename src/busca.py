@@ -108,20 +108,20 @@ def buscar_a_estrela(
     Minimiza f(n) = g(n) + h(n), onde g(n) é o custo acumulado real e h(n) é a
     heurística admissível baseada em distância euclidiana.
     """
-    inicio_tempo = time.perf_counter()
+    inicio_tempo: float = time.perf_counter()
 
     if origem == destino:
-        elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
+        elapsed_ms: float = (time.perf_counter() - inicio_tempo) * 1000.0
         return ResultadoBusca("A*", True, [origem], 0.0, 0.0, 1, elapsed_ms)
 
-    vel_max = _calcular_velocidade_maxima_km_min(grafo, peso)
-    h_inicial = calcular_heuristica(grafo, origem, destino, peso, tipo_heuristica, vel_max)
+    vel_max: float = _calcular_velocidade_maxima_km_min(grafo, peso)
+    h_inicial: float = calcular_heuristica(grafo, origem, destino, peso, tipo_heuristica, vel_max)
 
     fila_aberta: List[Tuple[float, float, str]] = [(h_inicial, 0.0, origem)]
     custo_g: Dict[str, float] = {origem: 0.0}
     predecessores: Dict[str, Optional[str]] = {origem: None}
     fechados: Set[str] = set()
-    nos_expandidos = 0
+    nos_expandidos: int = 0
 
     while fila_aberta:
         _, g_atual, atual = heapq.heappop(fila_aberta)
@@ -132,7 +132,7 @@ def buscar_a_estrela(
         nos_expandidos += 1
 
         if atual == destino:
-            caminho = _reconstruir_caminho(predecessores, destino)
+            caminho: List[str] = _reconstruir_caminho(predecessores, destino)
             tempo_total, dist_total = _somar_metricas_caminho(grafo, caminho, peso_tempo="tempo_pico_min")
             elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
             return ResultadoBusca(
@@ -148,16 +148,16 @@ def buscar_a_estrela(
         for vizinho in grafo.successors(atual):
             if vizinho in fechados:
                 continue
-            peso_aresta = float(grafo[atual][vizinho][peso])
-            novo_g = g_atual + peso_aresta
+            peso_aresta: float = float(grafo[atual][vizinho][peso])
+            novo_g: float = g_atual + peso_aresta
 
             if novo_g < custo_g.get(vizinho, float("inf")):
                 custo_g[vizinho] = novo_g
                 predecessores[vizinho] = atual
-                h_vizinho = calcular_heuristica(
+                h_vizinho: float = calcular_heuristica(
                     grafo, vizinho, destino, peso, tipo_heuristica, vel_max
                 )
-                f_vizinho = novo_g + h_vizinho
+                f_vizinho: float = novo_g + h_vizinho
                 heapq.heappush(fila_aberta, (f_vizinho, novo_g, vizinho))
 
     elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
@@ -171,23 +171,23 @@ def buscar_bfs(
     peso_tempo: str = "tempo_pico_min",
 ) -> ResultadoBusca:
     """Executa Busca em Largura (BFS) como baseline de comparação."""
-    inicio_tempo = time.perf_counter()
+    inicio_tempo: float = time.perf_counter()
 
     if origem == destino:
-        elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
+        elapsed_ms: float = (time.perf_counter() - inicio_tempo) * 1000.0
         return ResultadoBusca("BFS", True, [origem], 0.0, 0.0, 1, elapsed_ms)
 
-    fila = deque([origem])
+    fila: deque[str] = deque([origem])
     visitados: Set[str] = {origem}
     predecessores: Dict[str, Optional[str]] = {origem: None}
-    nos_expandidos = 0
+    nos_expandidos: int = 0
 
     while fila:
-        atual = fila.popleft()
+        atual: str = fila.popleft()
         nos_expandidos += 1
 
         if atual == destino:
-            caminho = _reconstruir_caminho(predecessores, destino)
+            caminho: List[str] = _reconstruir_caminho(predecessores, destino)
             tempo_total, dist_total = _somar_metricas_caminho(grafo, caminho, peso_tempo)
             elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
             return ResultadoBusca(
@@ -217,26 +217,26 @@ def buscar_dfs(
     peso_tempo: str = "tempo_pico_min",
 ) -> ResultadoBusca:
     """Executa Busca em Profundidade (DFS) iterativa como baseline de comparação."""
-    inicio_tempo = time.perf_counter()
+    inicio_tempo: float = time.perf_counter()
 
     if origem == destino:
-        elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
+        elapsed_ms: float = (time.perf_counter() - inicio_tempo) * 1000.0
         return ResultadoBusca("DFS", True, [origem], 0.0, 0.0, 1, elapsed_ms)
 
     pilha: List[str] = [origem]
     visitados: Set[str] = set()
     predecessores: Dict[str, Optional[str]] = {origem: None}
-    nos_expandidos = 0
+    nos_expandidos: int = 0
 
     while pilha:
-        atual = pilha.pop()
+        atual: str = pilha.pop()
         if atual in visitados:
             continue
         visitados.add(atual)
         nos_expandidos += 1
 
         if atual == destino:
-            caminho = _reconstruir_caminho(predecessores, destino)
+            caminho: List[str] = _reconstruir_caminho(predecessores, destino)
             tempo_total, dist_total = _somar_metricas_caminho(grafo, caminho, peso_tempo)
             elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
             return ResultadoBusca(

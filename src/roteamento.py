@@ -138,15 +138,17 @@ def otimizar_rotas_clusters(
     rotas: List[RotaEntregador] = []
 
     for cluster_id, grupo in pedidos_agrupados.groupby("cluster", sort=True):
-        nos_entregas = grupo["no_id"].tolist()
-        nos_interesse = [no_loja] + nos_entregas
-        matriz = _precomputar_matriz_a_estrela(grafo, nos_interesse, peso=peso)
+        nos_entregas: List[str] = grupo["no_id"].tolist()
+        nos_interesse: List[str] = [no_loja] + nos_entregas
+        matriz: Dict[Tuple[str, str], ResultadoBusca] = _precomputar_matriz_a_estrela(
+            grafo, nos_interesse, peso=peso
+        )
 
-        seq_inicial = vizinho_mais_proximo(no_loja, nos_entregas, matriz)
-        seq_otimizada = refinar_2opt(seq_inicial, matriz)
+        seq_inicial: List[str] = vizinho_mais_proximo(no_loja, nos_entregas, matriz)
+        seq_otimizada: List[str] = refinar_2opt(seq_inicial, matriz)
 
         tempo_total, distancia_total = _custo_sequencia(seq_otimizada, matriz)
-        caminho_completo = _construir_caminho_completo(seq_otimizada, matriz)
+        caminho_completo: List[str] = _construir_caminho_completo(seq_otimizada, matriz)
 
         rotas.append(
             RotaEntregador(
@@ -175,22 +177,24 @@ def simular_baseline_manual(
     Os pedidos são distribuídos por ordem de chegada/aleatória entre os entregadores,
     percorrendo trajetos que cruzam diferentes regiões da cidade.
     """
-    rng = np.random.default_rng(semente)
-    indices = np.arange(len(pedidos_df))
+    rng: np.random.Generator = np.random.default_rng(semente)
+    indices: np.ndarray = np.arange(len(pedidos_df))
     rng.shuffle(indices)
 
-    particoes_indices = np.array_split(indices, num_entregadores)
+    particoes_indices: List[np.ndarray] = np.array_split(indices, num_entregadores)
 
     rotas_manuais: List[RotaEntregador] = []
     for idx, parte in enumerate(particoes_indices):
-        grupo = pedidos_df.iloc[parte]
-        nos_entregas = grupo["no_id"].tolist()
-        nos_interesse = [no_loja] + nos_entregas
-        matriz = _precomputar_matriz_a_estrela(grafo, nos_interesse, peso=peso)
+        grupo: pd.DataFrame = pedidos_df.iloc[parte]
+        nos_entregas: List[str] = grupo["no_id"].tolist()
+        nos_interesse: List[str] = [no_loja] + nos_entregas
+        matriz: Dict[Tuple[str, str], ResultadoBusca] = _precomputar_matriz_a_estrela(
+            grafo, nos_interesse, peso=peso
+        )
 
-        sequencia = [no_loja] + nos_entregas + [no_loja]
+        sequencia: List[str] = [no_loja] + nos_entregas + [no_loja]
         tempo_total, distancia_total = _custo_sequencia(sequencia, matriz)
-        caminho_completo = _construir_caminho_completo(sequencia, matriz)
+        caminho_completo: List[str] = _construir_caminho_completo(sequencia, matriz)
 
         rotas_manuais.append(
             RotaEntregador(

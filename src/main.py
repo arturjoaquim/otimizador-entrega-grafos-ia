@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Dict, List
 
+import networkx as nx
 import numpy as np
+import pandas as pd
 
-from src.agrupamento import agrupar_pedidos_kmeans, avaliar_k_otimo
-from src.busca import buscar_a_estrela, buscar_bfs, buscar_dfs
+from src.agrupamento import ResultadoAgrupamento, agrupar_pedidos_kmeans, avaliar_k_otimo
+from src.busca import ResultadoBusca, buscar_a_estrela, buscar_bfs, buscar_dfs
 from src.gerador_grafo import (
     DIRETORIO_DADOS_PADRAO,
     DIRETORIO_RAIZ,
@@ -16,7 +19,7 @@ from src.gerador_grafo import (
     gerar_dados_sinteticos,
     obter_no_loja,
 )
-from src.roteamento import otimizar_rotas_clusters, simular_baseline_manual
+from src.roteamento import RotaEntregador, otimizar_rotas_clusters, simular_baseline_manual
 from src.visualizacao import (
     plotar_comparativo_rotas,
     plotar_eficiencia_algoritmica,
@@ -40,16 +43,22 @@ def executar_pipeline(
     if regerar_dados:
         gerar_dados_sinteticos(DIRETORIO_DADOS_PADRAO, semente=semente, num_pedidos=27)
 
+    grafo: nx.DiGraph
+    nos_df: pd.DataFrame
+    arestas_df: pd.DataFrame
+    pedidos_df: pd.DataFrame
     grafo, nos_df, arestas_df, pedidos_df = carregar_dados_e_grafo(DIRETORIO_DADOS_PADRAO)
-    no_loja = obter_no_loja(grafo)
+    no_loja: str = obter_no_loja(grafo)
 
     print("=== ROTA INTELIGENTE — SABOR EXPRESS ===")
     print(f"Grafo carregado: {len(nos_df)} nós, {len(arestas_df)} arestas dirigidas, {len(pedidos_df)} pedidos.")
     print(f"Loja matriz: {no_loja} ({grafo.nodes[no_loja]['nome']})\n")
 
     # Camada 1: Clustering (K-Means + Avaliação de k)
-    avaliacao_k = avaliar_k_otimo(pedidos_df, k_min=1, k_max=7, semente=semente)
-    resultado_cluster = agrupar_pedidos_kmeans(
+    avaliacao_k: List[Dict[str, float]] = avaliar_k_otimo(
+        pedidos_df, k_min=1, k_max=7, semente=semente
+    )
+    resultado_cluster: ResultadoAgrupamento = agrupar_pedidos_kmeans(
         pedidos_df, num_entregadores=num_entregadores, semente=semente
     )
     print(
@@ -60,10 +69,12 @@ def executar_pipeline(
 
     # Benchmark de Busca Ponto-a-Ponto: BFS vs DFS vs A* entre dois extremos (N00 -> N35)
     origem_bench, destino_bench = "N00", "N35"
-    res_bfs = buscar_bfs(grafo, origem_bench, destino_bench)
-    res_dfs = buscar_dfs(grafo, origem_bench, destino_bench)
-    res_astar = buscar_a_estrela(grafo, origem_bench, destino_bench, peso="tempo_pico_min")
-    resultados_busca = [res_bfs, res_dfs, res_astar]
+    res_bfs: ResultadoBusca = buscar_bfs(grafo, origem_bench, destino_bench)
+    res_dfs: ResultadoBusca = buscar_dfs(grafo, origem_bench, destino_bench)
+    res_astar: ResultadoBusca = buscar_a_estrela(
+        grafo, origem_bench, destino_bench, peso="tempo_pico_min"
+    )
+    resultados_busca: List[ResultadoBusca] = [res_bfs, res_dfs, res_astar]
 
     print(f"\n[Benchmark Busca {origem_bench} -> {destino_bench}]")
     for r in resultados_busca:
@@ -74,10 +85,10 @@ def executar_pipeline(
         )
 
     # Camada 2: Roteamento Otimizado vs. Baseline Manual
-    rotas_manuais = simular_baseline_manual(
+    rotas_manuais: List[RotaEntregador] = simular_baseline_manual(
         grafo, no_loja, pedidos_df, num_entregadores=num_entregadores, semente=semente
     )
-    rotas_otimizadas = otimizar_rotas_clusters(
+    rotas_otimizadas: List[RotaEntregador] = otimizar_rotas_clusters(
         grafo, no_loja, resultado_cluster.pedidos_agrupados
     )
 

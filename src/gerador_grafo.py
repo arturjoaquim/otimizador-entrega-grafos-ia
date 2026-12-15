@@ -50,7 +50,7 @@ def gerar_dados_sinteticos(
     Returns:
         Tupla com DataFrames (nos_df, arestas_df, pedidos_df).
     """
-    rng = np.random.default_rng(semente)
+    rng: np.random.Generator = np.random.default_rng(semente)
     diretorio_dados.mkdir(parents=True, exist_ok=True)
 
     linhas, colunas = 6, 6
@@ -192,16 +192,16 @@ def gerar_dados_sinteticos(
         adicionar_aresta(u_id, ux, uy, v_id, vx, vy, nome_via, "avenida", False, False)
         adicionar_aresta(v_id, vx, vy, u_id, ux, uy, nome_via, "avenida", False, False)
 
-    arestas_df = pd.DataFrame(arestas)
+    arestas_df: pd.DataFrame = pd.DataFrame(arestas)
 
     # Verifica conectividade forte do grafo dirigido
-    grafo_teste = _construir_digrafo(nos_df, arestas_df)
+    grafo_teste: nx.DiGraph = _construir_digrafo(nos_df, arestas_df)
     if not nx.is_strongly_connected(grafo_teste):
         raise RuntimeError("O grafo gerado não é fortemente conexo.")
 
     # Simulação de pedidos simultâneos no horário de pico (excluindo o nó da loja)
-    nos_candidatos = nos_df[nos_df["id"] != no_loja_id].copy()
-    nos_escolhidos = nos_candidatos.sample(
+    nos_candidatos: pd.DataFrame = nos_df[nos_df["id"] != no_loja_id].copy()
+    nos_escolhidos: pd.DataFrame = nos_candidatos.sample(
         n=min(num_pedidos, len(nos_candidatos)),
         random_state=semente,
     ).reset_index(drop=True)
@@ -222,7 +222,7 @@ def gerar_dados_sinteticos(
             }
         )
 
-    pedidos_df = pd.DataFrame(pedidos)
+    pedidos_df: pd.DataFrame = pd.DataFrame(pedidos)
 
     nos_df.to_csv(diretorio_dados / "nos.csv", index=False)
     arestas_df.to_csv(diretorio_dados / "arestas.csv", index=False)
@@ -233,7 +233,7 @@ def gerar_dados_sinteticos(
 
 def _construir_digrafo(nos_df: pd.DataFrame, arestas_df: pd.DataFrame) -> nx.DiGraph:
     """Constrói um DiGraph do NetworkX a partir dos DataFrames de nós e arestas."""
-    grafo = nx.DiGraph()
+    grafo: nx.DiGraph = nx.DiGraph()
     for _, linha in nos_df.iterrows():
         grafo.add_node(
             linha["id"],

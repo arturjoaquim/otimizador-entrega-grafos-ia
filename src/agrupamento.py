@@ -42,31 +42,31 @@ def agrupar_pedidos_kmeans(
             "O número de pedidos deve ser maior ou igual ao número de entregadores."
         )
 
-    coordenadas = pedidos_df[["x", "y"]].to_numpy(dtype=float)
+    coordenadas: np.ndarray = pedidos_df[["x", "y"]].to_numpy(dtype=float)
 
-    modelo = KMeans(
+    modelo: KMeans = KMeans(
         n_clusters=num_entregadores,
         n_init=20,
         random_state=semente,
     )
-    rotulos = modelo.fit_predict(coordenadas)
+    rotulos: np.ndarray = modelo.fit_predict(coordenadas)
 
     # Ordena os IDs dos clusters pelo ângulo em relação ao centro (5, 5) para estabilidade visual
-    centroides_orig = modelo.cluster_centers_
-    angulos = np.arctan2(centroides_orig[:, 1] - 5.0, centroides_orig[:, 0] - 5.0)
-    ordem = np.argsort(angulos)
-    mapa_rotulos = {int(antigo): int(novo) for novo, antigo in enumerate(ordem)}
+    centroides_orig: np.ndarray = modelo.cluster_centers_
+    angulos: np.ndarray = np.arctan2(centroides_orig[:, 1] - 5.0, centroides_orig[:, 0] - 5.0)
+    ordem: np.ndarray = np.argsort(angulos)
+    mapa_rotulos: Dict[int, int] = {int(antigo): int(novo) for novo, antigo in enumerate(ordem)}
 
-    rotulos_ordenados = np.array([mapa_rotulos[int(r)] for r in rotulos])
-    centroides_ordenados = centroides_orig[ordem]
+    rotulos_ordenados: np.ndarray = np.array([mapa_rotulos[int(r)] for r in rotulos])
+    centroides_ordenados: np.ndarray = centroides_orig[ordem]
 
-    silhueta = (
+    silhueta: float = (
         float(silhouette_score(coordenadas, rotulos_ordenados))
         if 1 < num_entregadores < len(pedidos_df)
         else 0.0
     )
 
-    df_resultado = pedidos_df.copy()
+    df_resultado: pd.DataFrame = pedidos_df.copy()
     df_resultado["cluster"] = rotulos_ordenados
     df_resultado["entregador"] = [f"Entregador {c + 1}" for c in rotulos_ordenados]
 
@@ -86,14 +86,14 @@ def avaliar_k_otimo(
     semente: int = 42,
 ) -> List[Dict[str, float]]:
     """Avalia múltiplos valores de k usando Método do Cotovelo (inércia em km²) e Silhueta."""
-    coordenadas = pedidos_df[["x", "y"]].to_numpy(dtype=float)
-    limite_max = min(k_max, len(pedidos_df) - 1)
+    coordenadas: np.ndarray = pedidos_df[["x", "y"]].to_numpy(dtype=float)
+    limite_max: int = min(k_max, len(pedidos_df) - 1)
     metricas: List[Dict[str, float]] = []
 
     for k in range(k_min, limite_max + 1):
-        modelo = KMeans(n_clusters=k, n_init=20, random_state=semente)
-        rotulos = modelo.fit_predict(coordenadas)
-        silhueta = (
+        modelo: KMeans = KMeans(n_clusters=k, n_init=20, random_state=semente)
+        rotulos: np.ndarray = modelo.fit_predict(coordenadas)
+        silhueta: float = (
             float(silhouette_score(coordenadas, rotulos))
             if 1 < k < len(pedidos_df)
             else 0.0

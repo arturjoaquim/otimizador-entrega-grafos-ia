@@ -1,0 +1,37 @@
+id,nome,bairro,x,y,tipo
+N00,"Cruzamento Centro Histórico (1,1)",Centro Histórico,0.625,0.625,cruzamento
+N01,"Cruzamento Centro Histórico (1,2)",Centro Histórico,2.375,0.625,cruzamento
+N02,"Cruzamento Vila Mariana (1,3)",Vila Mariana,4.125,0.625,cruzamento
+N03,"Cruzamento Vila Mariana (1,4)",Vila Mariana,5.875,0.625,cruzamento
+N04,"Cruzamento Jardim Paulista (1,5)",Jardim Paulista,7.625,0.625,cruzamento
+N05,"Cruzamento Jardim Paulista (1,6)",Jardim Paulista,9.375,0.625,cruzamento
+N06,"Cruzamento Centro Histórico (2,1)",Centro Histórico,0.625,2.375,cruzamento
+N07,"Cruzamento Centro Histórico (2,2)",Centro Histórico,2.474,2.353,cruzamento
+N08,"Cruzamento Vila Mariana (2,3)",Vila Mariana,4.254,2.446,cruzamento
+N09,"Cruzamento Vila Mariana (2,4)",Vila Mariana,5.729,2.546,cruzamento
+N10,"Cruzamento Jardim Paulista (2,5)",Jardim Paulista,7.719,2.478,cruzamento
+N11,"Cruzamento Jardim Paulista (2,6)",Jardim Paulista,9.375,2.375,cruzamento
+N12,"Cruzamento Bela Vista (3,1)",Bela Vista,0.625,4.125,cruzamento
+N13,"Cruzamento Bela Vista (3,2)",Bela Vista,2.241,4.107,cruzamento
+N14,Sabor Express (Matriz),Santa Cecília,4.078,4.279,loja
+N15,"Cruzamento Santa Cecília (3,4)",Santa Cecília,5.927,4.241,cruzamento
+N16,"Cruzamento Liberdade (3,5)",Liberdade,7.605,4.027,cruzamento
+N17,"Cruzamento Liberdade (3,6)",Liberdade,9.375,4.125,cruzamento
+N18,"Cruzamento Bela Vista (4,1)",Bela Vista,0.625,5.875,cruzamento
+N19,"Cruzamento Bela Vista (4,2)",Bela Vista,2.395,5.718,cruzamento
+N20,"Cruzamento Santa Cecília (4,3)",Santa Cecília,4.243,5.922,cruzamento
+N21,"Cruzamento Santa Cecília (4,4)",Santa Cecília,5.968,5.823,cruzamento
+N22,"Cruzamento Liberdade (4,5)",Liberdade,7.794,6.017,cruzamento
+N23,"Cruzamento Liberdade (4,6)",Liberdade,9.375,5.875,cruzamento
+N24,"Cruzamento Consolação (5,1)",Consolação,0.625,7.625,cruzamento
+N25,"Cruzamento Consolação (5,2)",Consolação,2.475,7.515,cruzamento
+N26,"Cruzamento Higienópolis (5,3)",Higienópolis,4.113,7.461,cruzamento
+N27,"Cruzamento Higienópolis (5,4)",Higienópolis,5.751,7.691,cruzamento
+N28,"Cruzamento Aclimação (5,5)",Aclimação,7.713,7.793,cruzamento
+N29,"Cruzamento Aclimação (5,6)",Aclimação,9.375,7.625,cruzamento
+N30,"Cruzamento Consolação (6,1)",Consolação,0.625,9.375,cruzamento
+N31,"Cruzamento Consolação (6,2)",Consolação,2.375,9.375,cruzamento
+N32,"Cruzamento Higienópolis (6,3)",Higienópolis,4.125,9.375,cruzamento
+N33,"Cruzamento Higienópolis (6,4)",Higienópolis,5.875,9.375,cruzamento
+N34,"Cruzamento Aclimação (6,5)",Aclimação,7.625,9.375,cruzamento
+N35,"Cruzamento Aclimação (6,6)",Aclimação,9.375,9.375,cruzamento

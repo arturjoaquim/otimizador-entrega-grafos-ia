@@ -1,0 +1,116 @@
+{
+  "grafo": {
+    "nos": 36,
+    "arestas": 120,
+    "pedidos": 27
+  },
+  "clustering": {
+    "k": 3,
+    "inercia": 171.724,
+    "silhueta": 0.382,
+    "avaliacao_k": [
+      {
+        "k": 2.0,
+        "inercia": 280.7257488406594,
+        "silhueta": 0.3888807329634336
+      },
+      {
+        "k": 3.0,
+        "inercia": 171.72398134285714,
+        "silhueta": 0.3819927500340877
+      },
+      {
+        "k": 4.0,
+        "inercia": 108.91180835714286,
+        "silhueta": 0.3791467477105593
+      },
+      {
+        "k": 5.0,
+        "inercia": 86.21245524999999,
+        "silhueta": 0.33551844008122395
+      },
+      {
+        "k": 6.0,
+        "inercia": 68.11899641666666,
+        "silhueta": 0.3364820603270571
+      }
+    ]
+  },
+  "benchmark_busca": [
+    {
+      "algoritmo": "BFS",
+      "nos_expandidos": 36,
+      "tempo_execucao_ms": 0.0599,
+      "custo_tempo_min": 46.15,
+      "distancia_km": 17.25
+    },
+    {
+      "algoritmo": "DFS",
+      "nos_expandidos": 36,
+      "tempo_execucao_ms": 0.0339,
+      "custo_tempo_min": 45.41,
+      "distancia_km": 18.31
+    },
+    {
+      "algoritmo": "A*",
+      "nos_expandidos": 35,
+      "tempo_execucao_ms": 0.1611,
+      "custo_tempo_min": 41.38,
+      "distancia_km": 17.27
+    }
+  ],
+  "operacional": {
+    "manual": {
+      "distancia_total_km": 246.81,
+      "tempo_total_min": 580.34,
+      "tempo_medio_min": 193.45,
+      "rotas": [
+        {
+          "entregador": "Entregador 1",
+          "pedidos": 9,
+          "distancia_km": 86.16,
+          "tempo_min": 198.72
+        },
+        {
+          "entregador": "Entregador 2",
+          "pedidos": 9,
+          "distancia_km": 70.12,
+          "tempo_min": 168.45
+        },
+        {
+          "entregador": "Entregador 3",
+          "pedidos": 9,
+          "distancia_km": 90.53,
+          "tempo_min": 213.17
+        }
+      ]
+    },
+    "otimizado": {
+      "distancia_total_km": 76.47,
+      "tempo_total_min": 186.46,
+      "tempo_medio_min": 62.15,
+      "rotas": [
+        {
+          "entregador": "Entregador 1",
+          "pedidos": 7,
+          "distancia_km": 18.43,
+          "tempo_min": 41.63
+        },
+        {
+          "entregador": "Entregador 2",
+          "pedidos": 10,
+          "distancia_km": 29.5,
+          "tempo_min": 71.97
+        },
+        {
+          "entregador": "Entregador 3",
+          "pedidos": 10,
+          "distancia_km": 28.54,
+          "tempo_min": 72.86
+        }
+      ]
+    },
+    "reducao_distancia_pct": 69.02,
+    "reducao_tempo_pct": 67.87
+  }
+}

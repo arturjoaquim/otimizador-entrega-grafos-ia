@@ -1,0 +1,28 @@
+pedido_id,no_id,bairro_ref,x,y,horario_pedido,prioridade
+P01,N27,Higienópolis,5.751,7.691,12:11,normal
+P02,N13,Bela Vista,2.241,4.107,12:14,alta
+P03,N25,Consolação,2.475,7.515,12:02,normal
+P04,N22,Liberdade,7.794,6.017,12:11,alta
+P05,N16,Liberdade,7.605,4.027,12:24,normal
+P06,N30,Consolação,0.625,9.375,12:11,normal
+P07,N20,Santa Cecília,4.243,5.922,12:12,normal
+P08,N12,Bela Vista,0.625,4.125,12:22,alta
+P09,N08,Vila Mariana,4.254,2.446,12:09,normal
+P10,N17,Liberdade,9.375,4.125,12:24,alta
+P11,N09,Vila Mariana,5.729,2.546,12:19,alta
+P12,N34,Aclimação,7.625,9.375,12:20,normal
+P13,N00,Centro Histórico,0.625,0.625,12:00,normal
+P14,N04,Jardim Paulista,7.625,0.625,12:16,alta
+P15,N18,Bela Vista,0.625,5.875,12:17,alta
+P16,N28,Aclimação,7.713,7.793,12:22,alta
+P17,N05,Jardim Paulista,9.375,0.625,12:11,normal
+P18,N11,Jardim Paulista,9.375,2.375,12:03,alta
+P19,N01,Centro Histórico,2.375,0.625,12:00,normal
+P20,N02,Vila Mariana,4.125,0.625,12:22,alta
+P21,N33,Higienópolis,5.875,9.375,12:00,alta
+P22,N03,Vila Mariana,5.875,0.625,12:00,normal
+P23,N31,Consolação,2.375,9.375,12:24,alta
+P24,N24,Consolação,0.625,7.625,12:20,normal
+P25,N32,Higienópolis,4.125,9.375,12:06,normal
+P26,N10,Jardim Paulista,7.719,2.478,12:01,normal
+P27,N23,Liberdade,9.375,5.875,12:03,normal

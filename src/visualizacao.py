@@ -199,34 +199,66 @@ def _desenhar_rotas_no_eixo(
     rotas: List[RotaEntregador],
     titulo: str,
 ) -> None:
-    """Desenha as rotas completas dos entregadores sobre o grafo da cidade."""
+    """Desenha as rotas completas dos entregadores sobre o grafo da cidade.
+
+    Quando múltiplos entregadores compartilham a mesma aresta direcionada,
+    aplica curvaturas distintas (arcos paralelos) para evitar sobreposição.
+    """
     from matplotlib.lines import Line2D
 
     _desenhar_base_grafo(ax, grafo, mostrar_rotulos=False)
     pos = {n: (d["x"], d["y"]) for n, d in grafo.nodes(data=True)}
     elementos_legenda = []
 
+    entregadores_por_aresta: Dict[tuple[str, str], List[int]] = {}
+    for idx, rota in enumerate(rotas):
+        for u, v in zip(rota.caminho_completo_nos[:-1], rota.caminho_completo_nos[1:]):
+            if u == v:
+                continue
+            lista = entregadores_por_aresta.setdefault((u, v), [])
+            if idx not in lista:
+                lista.append(idx)
+
     for idx, rota in enumerate(rotas):
         cor = CORES_ENTREGADORES[idx % len(CORES_ENTREGADORES)]
-        arestas_rota = list(zip(rota.caminho_completo_nos[:-1], rota.caminho_completo_nos[1:]))
-        nx.draw_networkx_edges(
-            grafo,
-            pos,
-            edgelist=arestas_rota,
-            ax=ax,
-            edge_color=cor,
-            width=2.6,
-            arrows=True,
-            arrowsize=12,
-            alpha=0.88,
-            connectionstyle="arc3,rad=0.06",
+        arestas_rota = list(
+            dict.fromkeys(
+                (u, v)
+                for u, v in zip(rota.caminho_completo_nos[:-1], rota.caminho_completo_nos[1:])
+                if u != v
+            )
         )
+
+        arestas_por_rad: Dict[float, List[tuple[str, str]]] = {}
+        for aresta in arestas_rota:
+            grupo = entregadores_por_aresta[aresta]
+            if len(grupo) == 1:
+                rad = 0.06
+            else:
+                slot = grupo.index(idx)
+                rad = round(0.04 + slot * 0.12, 2)
+            arestas_por_rad.setdefault(rad, []).append(aresta)
+
+        for rad, edgelist in arestas_por_rad.items():
+            nx.draw_networkx_edges(
+                grafo,
+                pos,
+                edgelist=edgelist,
+                ax=ax,
+                edge_color=cor,
+                width=2.1,
+                arrows=True,
+                arrowsize=11,
+                alpha=0.9,
+                connectionstyle=f"arc3,rad={rad:.2f}",
+            )
+
         elementos_legenda.append(
             Line2D(
                 [0],
                 [0],
                 color=cor,
-                lw=2.6,
+                lw=2.4,
                 label=f"{rota.entregador}: {rota.distancia_total_km:.1f} km | {rota.tempo_total_min:.1f} min",
             )
         )

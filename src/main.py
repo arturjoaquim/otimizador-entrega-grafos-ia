@@ -22,6 +22,7 @@ from src.visualizacao import (
     plotar_eficiencia_algoritmica,
     plotar_eficiencia_operacional,
     plotar_grafo_cidade,
+    plotar_metodo_cotovelo,
     plotar_setorizacao_kmeans,
 )
 
@@ -46,7 +47,7 @@ def executar_pipeline(
     print(f"Loja matriz: {no_loja} ({grafo.nodes[no_loja]['nome']})\n")
 
     # Camada 1: Clustering (K-Means + Avaliação de k)
-    avaliacao_k = avaliar_k_otimo(pedidos_df, k_min=2, k_max=6, semente=semente)
+    avaliacao_k = avaliar_k_otimo(pedidos_df, k_min=1, k_max=7, semente=semente)
     resultado_cluster = agrupar_pedidos_kmeans(
         pedidos_df, num_entregadores=num_entregadores, semente=semente
     )
@@ -111,6 +112,12 @@ def executar_pipeline(
         origem_bench,
         destino_bench,
         diretorio_docs / "04_eficiencia_algoritmica.png",
+    )
+    plotar_metodo_cotovelo(
+        avaliacao_k,
+        num_entregadores,
+        len(pedidos_df),
+        diretorio_docs / "05_metodo_cotovelo_kmeans.png",
     )
 
     resumo = {

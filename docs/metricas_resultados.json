@@ -10,8 +10,13 @@
     "silhueta": 0.382,
     "avaliacao_k": [
       {
+        "k": 1.0,
+        "inercia": 519.1483356296296,
+        "silhueta": 0.0
+      },
+      {
         "k": 2.0,
-        "inercia": 280.7257488406594,
+        "inercia": 280.7257488406593,
         "silhueta": 0.3888807329634336
       },
       {
@@ -26,13 +31,18 @@
       },
       {
         "k": 5.0,
-        "inercia": 86.21245524999999,
+        "inercia": 86.21245525,
         "silhueta": 0.33551844008122395
       },
       {
         "k": 6.0,
-        "inercia": 68.11899641666666,
+        "inercia": 68.11899641666668,
         "silhueta": 0.3364820603270571
+      },
+      {
+        "k": 7.0,
+        "inercia": 50.8249326,
+        "silhueta": 0.3592136107408447
       }
     ]
   },
@@ -40,21 +50,21 @@
     {
       "algoritmo": "BFS",
       "nos_expandidos": 36,
-      "tempo_execucao_ms": 0.0599,
+      "tempo_execucao_ms": 0.0807,
       "custo_tempo_min": 46.15,
       "distancia_km": 17.25
     },
     {
       "algoritmo": "DFS",
       "nos_expandidos": 36,
-      "tempo_execucao_ms": 0.0339,
+      "tempo_execucao_ms": 0.0541,
       "custo_tempo_min": 45.41,
       "distancia_km": 18.31
     },
     {
       "algoritmo": "A*",
       "nos_expandidos": 35,
-      "tempo_execucao_ms": 0.1611,
+      "tempo_execucao_ms": 0.2843,
       "custo_tempo_min": 41.38,
       "distancia_km": 17.27
     }

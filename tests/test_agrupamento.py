@@ -19,9 +19,11 @@ def test_agrupamento_kmeans_valido(tmp_path: Path) -> None:
 
 def test_avaliar_k_otimo(tmp_path: Path) -> None:
     _, _, pedidos_df = gerar_dados_sinteticos(tmp_path, semente=42, num_pedidos=27)
-    metricas = avaliar_k_otimo(pedidos_df, k_min=2, k_max=5, semente=42)
+    metricas = avaliar_k_otimo(pedidos_df, k_min=1, k_max=7, semente=42)
 
-    assert len(metricas) == 4
+    assert len(metricas) == 7
+    assert metricas[0]["k"] == 1.0
+    assert metricas[0]["silhueta"] == 0.0
     inercias = [m["inercia"] for m in metricas]
     # A inércia deve ser monotonicamente decrescente conforme k aumenta
     assert all(inercias[i] >= inercias[i + 1] for i in range(len(inercias) - 1))

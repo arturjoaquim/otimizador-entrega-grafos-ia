@@ -51,12 +51,17 @@ Optou-se por um **mapa urbano sintético controlado** ($10\text{ km} \times 10\t
 
 ## 4. Resultados e Análise Comparativa
 
-### 4.1. Setorização Espacial (K-Means)
-Com $k = 3$ entregadores, o K-Means atingiu **Inércia = 171,72** e **Índice de Silhueta = 0,382**, dividindo os 27 pedidos em 3 zonas equilibradas (7, 10 e 10 pedidos).
+### 4.1. Escolha de $k$ (Método do Cotovelo) e Setorização Espacial (K-Means)
+Para justificar a escolha do número de entregadores ($k = 3$) diante dos **27 pedidos simultâneos**, utilizou-se exclusivamente a **inércia** (soma das distâncias quadráticas até os centróides, em $\text{km}^2$) no **Método do Cotovelo**, observando que a partir de $k = 3$ o ganho marginal de compactação espacial diminui sensivelmente:
+
+![Método do Cotovelo K-Means](docs/05_metodo_cotovelo_kmeans.png)
+
+Com $k = 3$ entregadores, o K-Means atingiu **Inércia = 171,72 km²** e **Índice de Silhueta = 0,382**, dividindo os 27 pedidos em 3 zonas equilibradas (7, 10 e 10 pedidos).
 
 ![Setorização K-Means](docs/01_setorizacao_kmeans.png)
 
-### 4.2. Eficiência Operacional: Manual vs. IA
+### 4.2. Eficiência Operacional: Manual vs. IA (Rotas Reais via A\*)
+Para comprovar a **economia real da Sabor Express** em quilômetros lineares percorridos ($\text{km}$) e tempo ($\text{min}$), todas as métricas operacionais abaixo são calculadas a partir da **soma das rotas reais obtidas pelo algoritmo A\*** sobre as ruas dirigidas do grafo:
 | Métrica | Método Manual (Atual) | Solução IA (K-Means + A\* + 2-opt) | Redução |
 | :--- | :---: | :---: | :---: |
 | **Distância Total Percorrida** | 246,81 km | **76,47 km** | **-69,02%** |
@@ -105,6 +110,7 @@ Com $k = 3$ entregadores, o K-Means atingiu **Inércia = 171,72** e **Índice de
 │   ├── 02_comparativo_rotas.png # Rotas manuais vs. rotas otimizadas
 │   ├── 03_eficiencia_operacional.png # Impacto em distância e tempo
 │   ├── 04_eficiencia_algoritmica.png # Comparativo BFS vs. DFS vs. A*
+│   ├── 05_metodo_cotovelo_kmeans.png # Método do Cotovelo (Inércia em km²)
 │   └── metricas_resultados.json # Métricas consolidadas da execução
 ├── src/
 │   ├── gerador_grafo.py         # Geração e leitura do grafo e pedidos em CSV

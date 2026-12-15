@@ -373,3 +373,82 @@ def plotar_eficiencia_algoritmica(
     plt.tight_layout()
     fig.savefig(caminho_saida, dpi=200)
     plt.close(fig)
+
+
+def plotar_metodo_cotovelo(
+    avaliacao_k: List[Dict[str, float]],
+    k_escolhido: int,
+    num_pedidos: int,
+    caminho_saida: Path,
+) -> None:
+    """Gera o gráfico do Método do Cotovelo usando exclusivamente a inércia (km²)."""
+    ks = [int(item["k"]) for item in avaliacao_k]
+    inercias = [float(item["inercia"]) for item in avaliacao_k]
+
+    fig, ax = plt.subplots(figsize=(9.5, 5.5), dpi=200)
+    ax.plot(
+        ks,
+        inercias,
+        marker="o",
+        color="#1f77b4",
+        linewidth=2.4,
+        markersize=8,
+        label="Inércia (km²)",
+    )
+
+    # Destaca o ponto de cotovelo escolhido (k = num_entregadores)
+    if k_escolhido in ks:
+        idx = ks.index(k_escolhido)
+        inercia_k = inercias[idx]
+        ax.axvline(
+            x=k_escolhido,
+            color="#d32f2f",
+            linestyle="--",
+            linewidth=1.6,
+            alpha=0.8,
+        )
+        ax.scatter(
+            [k_escolhido],
+            [inercia_k],
+            color="#d32f2f",
+            s=150,
+            zorder=5,
+            edgecolors="black",
+            label=f"Escolha (Cotovelo): k = {k_escolhido} ({inercia_k:.2f} km²)",
+        )
+        ax.annotate(
+            f"k = {k_escolhido} entregadores\nInércia = {inercia_k:.2f} km²",
+            xy=(k_escolhido, inercia_k),
+            xytext=(k_escolhido + 0.45, inercia_k + max(inercias) * 0.12),
+            fontsize=10,
+            fontweight="bold",
+            color="#b71c1c",
+            arrowprops={"arrowstyle": "->", "color": "#d32f2f", "lw": 1.5},
+            bbox={"boxstyle": "round,pad=0.35", "facecolor": "#ffebee", "edgecolor": "#d32f2f"},
+        )
+
+    for k, inercia in zip(ks, inercias):
+        if k != k_escolhido:
+            ax.annotate(
+                f"{inercia:.1f}",
+                (k, inercia),
+                textcoords="offset points",
+                xytext=(0, 9),
+                ha="center",
+                fontsize=8.5,
+                color="#37474f",
+            )
+
+    ax.set_title(
+        f"Método do Cotovelo (K-Means) para {num_pedidos} Pedidos — Escolha do Número de Entregadores (k)",
+        fontsize=12.5,
+        fontweight="bold",
+    )
+    ax.set_xlabel("Número de Entregadores / Clusters (k)", fontsize=11)
+    ax.set_ylabel("Inércia — Soma das Distâncias Quadráticas (km²)", fontsize=11)
+    ax.set_xticks(ks)
+    ax.set_ylim(0, max(inercias) * 1.15)
+    ax.legend(loc="upper right", frameon=True)
+    plt.tight_layout()
+    fig.savefig(caminho_saida, dpi=200)
+    plt.close(fig)

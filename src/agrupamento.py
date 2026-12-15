@@ -81,11 +81,11 @@ def agrupar_pedidos_kmeans(
 
 def avaliar_k_otimo(
     pedidos_df: pd.DataFrame,
-    k_min: int = 2,
-    k_max: int = 6,
+    k_min: int = 1,
+    k_max: int = 7,
     semente: int = 42,
 ) -> List[Dict[str, float]]:
-    """Avalia múltiplos valores de k usando Método do Cotovelo (inércia) e Silhueta."""
+    """Avalia múltiplos valores de k usando Método do Cotovelo (inércia em km²) e Silhueta."""
     coordenadas = pedidos_df[["x", "y"]].to_numpy(dtype=float)
     limite_max = min(k_max, len(pedidos_df) - 1)
     metricas: List[Dict[str, float]] = []
@@ -93,7 +93,11 @@ def avaliar_k_otimo(
     for k in range(k_min, limite_max + 1):
         modelo = KMeans(n_clusters=k, n_init=20, random_state=semente)
         rotulos = modelo.fit_predict(coordenadas)
-        silhueta = float(silhouette_score(coordenadas, rotulos))
+        silhueta = (
+            float(silhouette_score(coordenadas, rotulos))
+            if 1 < k < len(pedidos_df)
+            else 0.0
+        )
         metricas.append(
             {
                 "k": float(k),

@@ -11,6 +11,8 @@ from typing import Dict, List, Optional, Set, Tuple
 
 import networkx as nx
 
+INFINITO: float = float("inf")
+
 
 @dataclass
 class ResultadoBusca:
@@ -151,7 +153,7 @@ def buscar_a_estrela(
             peso_aresta: float = float(grafo[atual][vizinho][peso])
             novo_g: float = g_atual + peso_aresta
 
-            if novo_g < custo_g.get(vizinho, float("inf")):
+            if novo_g < custo_g.get(vizinho, INFINITO):
                 custo_g[vizinho] = novo_g
                 predecessores[vizinho] = atual
                 h_vizinho: float = calcular_heuristica(
@@ -161,7 +163,7 @@ def buscar_a_estrela(
                 heapq.heappush(fila_aberta, (f_vizinho, novo_g, vizinho))
 
     elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
-    return ResultadoBusca("A*", False, [], float("inf"), float("inf"), nos_expandidos, elapsed_ms)
+    return ResultadoBusca("A*", False, [], INFINITO, INFINITO, nos_expandidos, elapsed_ms)
 
 
 def buscar_bfs(
@@ -207,7 +209,7 @@ def buscar_bfs(
                 fila.append(vizinho)
 
     elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
-    return ResultadoBusca("BFS", False, [], float("inf"), float("inf"), nos_expandidos, elapsed_ms)
+    return ResultadoBusca("BFS", False, [], INFINITO, INFINITO, nos_expandidos, elapsed_ms)
 
 
 def buscar_dfs(
@@ -256,4 +258,4 @@ def buscar_dfs(
                 pilha.append(vizinho)
 
     elapsed_ms = (time.perf_counter() - inicio_tempo) * 1000.0
-    return ResultadoBusca("DFS", False, [], float("inf"), float("inf"), nos_expandidos, elapsed_ms)
+    return ResultadoBusca("DFS", False, [], INFINITO, INFINITO, nos_expandidos, elapsed_ms)

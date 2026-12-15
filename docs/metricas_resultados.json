@@ -16,7 +16,7 @@
       },
       {
         "k": 2.0,
-        "inercia": 280.7257488406593,
+        "inercia": 280.7257488406594,
         "silhueta": 0.3888807329634336
       },
       {
@@ -31,7 +31,7 @@
       },
       {
         "k": 5.0,
-        "inercia": 86.21245525,
+        "inercia": 86.21245524999999,
         "silhueta": 0.33551844008122395
       },
       {
@@ -50,21 +50,21 @@
     {
       "algoritmo": "BFS",
       "nos_expandidos": 36,
-      "tempo_execucao_ms": 0.0807,
+      "tempo_execucao_ms": 0.077,
       "custo_tempo_min": 46.15,
       "distancia_km": 17.25
     },
     {
       "algoritmo": "DFS",
       "nos_expandidos": 36,
-      "tempo_execucao_ms": 0.0541,
+      "tempo_execucao_ms": 0.0508,
       "custo_tempo_min": 45.41,
       "distancia_km": 18.31
     },
     {
       "algoritmo": "A*",
       "nos_expandidos": 35,
-      "tempo_execucao_ms": 0.2843,
+      "tempo_execucao_ms": 0.2387,
       "custo_tempo_min": 41.38,
       "distancia_km": 17.27
     }

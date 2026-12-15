@@ -452,3 +452,82 @@ def plotar_metodo_cotovelo(
     plt.tight_layout()
     fig.savefig(caminho_saida, dpi=200)
     plt.close(fig)
+
+
+def plotar_silhueta_por_k(
+    avaliacao_k: List[Dict[str, float]],
+    k_escolhido: int,
+    num_pedidos: int,
+    caminho_saida: Path,
+) -> None:
+    """Gera o gráfico do Índice de Silhueta variando conforme o número de clusters (k >= 2)."""
+    pontos_validos = [item for item in avaliacao_k if int(item["k"]) >= 2]
+    ks = [int(item["k"]) for item in pontos_validos]
+    silhuetas = [float(item["silhueta"]) for item in pontos_validos]
+
+    fig, ax = plt.subplots(figsize=(9.5, 5.5), dpi=200)
+    ax.plot(
+        ks,
+        silhuetas,
+        marker="s",
+        color="#2e7d32",
+        linewidth=2.4,
+        markersize=8,
+        label="Índice de Silhueta",
+    )
+
+    if k_escolhido in ks:
+        idx = ks.index(k_escolhido)
+        sil_k = silhuetas[idx]
+        ax.axvline(
+            x=k_escolhido,
+            color="#d32f2f",
+            linestyle="--",
+            linewidth=1.6,
+            alpha=0.8,
+        )
+        ax.scatter(
+            [k_escolhido],
+            [sil_k],
+            color="#d32f2f",
+            s=150,
+            zorder=5,
+            edgecolors="black",
+            label=f"Configuração Adotada: k = {k_escolhido} ({sil_k:.3f})",
+        )
+        ax.annotate(
+            f"k = {k_escolhido} entregadores\nSilhueta = {sil_k:.3f}",
+            xy=(k_escolhido, sil_k),
+            xytext=(k_escolhido + 0.45, sil_k - 0.045),
+            fontsize=10,
+            fontweight="bold",
+            color="#b71c1c",
+            arrowprops={"arrowstyle": "->", "color": "#d32f2f", "lw": 1.5},
+            bbox={"boxstyle": "round,pad=0.35", "facecolor": "#ffebee", "edgecolor": "#d32f2f"},
+        )
+
+    for k, sil in zip(ks, silhuetas):
+        if k != k_escolhido:
+            ax.annotate(
+                f"{sil:.3f}",
+                (k, sil),
+                textcoords="offset points",
+                xytext=(0, 9),
+                ha="center",
+                fontsize=8.5,
+                color="#37474f",
+            )
+
+    ax.set_title(
+        f"Índice de Silhueta (K-Means) para {num_pedidos} Pedidos — Variação por Número de Clusters (k)",
+        fontsize=12.5,
+        fontweight="bold",
+    )
+    ax.set_xlabel("Número de Entregadores / Clusters (k)", fontsize=11)
+    ax.set_ylabel("Índice de Silhueta ([-1, 1])", fontsize=11)
+    ax.set_xticks(ks)
+    ax.set_ylim(0, min(1.0, max(silhuetas) * 1.28))
+    ax.legend(loc="upper right", frameon=True)
+    plt.tight_layout()
+    fig.savefig(caminho_saida, dpi=200)
+    plt.close(fig)

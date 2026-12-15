@@ -24,6 +24,7 @@ from src.visualizacao import (
     plotar_grafo_cidade,
     plotar_metodo_cotovelo,
     plotar_setorizacao_kmeans,
+    plotar_silhueta_por_k,
 )
 
 
@@ -118,6 +119,12 @@ def executar_pipeline(
         num_entregadores,
         len(pedidos_df),
         diretorio_docs / "05_metodo_cotovelo_kmeans.png",
+    )
+    plotar_silhueta_por_k(
+        avaliacao_k,
+        num_entregadores,
+        len(pedidos_df),
+        diretorio_docs / "06_silhueta_kmeans.png",
     )
 
     resumo = {

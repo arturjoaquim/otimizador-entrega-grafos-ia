@@ -56,6 +56,10 @@ Para justificar a escolha do número de entregadores ($k = 3$) diante dos **27 p
 
 ![Método do Cotovelo K-Means](docs/05_metodo_cotovelo_kmeans.png)
 
+Complementarmente, avaliou-se a variação do **Índice de Silhueta** para $k \in \{2..7\}$, confirmando boa coesão espacial em $k = 3$ (**0,382**):
+
+![Índice de Silhueta por k](docs/06_silhueta_kmeans.png)
+
 Com $k = 3$ entregadores, o K-Means atingiu **Inércia = 171,72 km²** e **Índice de Silhueta = 0,382**, dividindo os 27 pedidos em 3 zonas equilibradas (7, 10 e 10 pedidos).
 
 ![Setorização K-Means](docs/01_setorizacao_kmeans.png)
@@ -111,6 +115,7 @@ Para comprovar a **economia real da Sabor Express** em quilômetros lineares per
 │   ├── 03_eficiencia_operacional.png # Impacto em distância e tempo
 │   ├── 04_eficiencia_algoritmica.png # Comparativo BFS vs. DFS vs. A*
 │   ├── 05_metodo_cotovelo_kmeans.png # Método do Cotovelo (Inércia em km²)
+│   ├── 06_silhueta_kmeans.png   # Índice de Silhueta variando conforme k
 │   └── metricas_resultados.json # Métricas consolidadas da execução
 ├── src/
 │   ├── gerador_grafo.py         # Geração e leitura do grafo e pedidos em CSV
